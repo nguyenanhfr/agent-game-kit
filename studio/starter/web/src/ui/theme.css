@@ -1,0 +1,48 @@
+/* One theme for every screen. Change the values here, not in the screens. */
+:root {
+  --bg: #12161f;
+  --panel: #1b212d;
+  --line: #3a4356;
+  --ink: #f0ece2;
+  --accent: #e8b04b;
+  --accent-ink: #1a1408;
+  --font: "UIFont", "Segoe UI", system-ui, sans-serif;
+  --text: 16px;
+  --title: 28px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --radius: 8px;
+}
+@media (max-width: 500px) { :root { --text: 18px; --title: 30px; } }
+
+html, body { margin: 0; overflow: hidden; }
+body { font: var(--text) / 1.4 var(--font); color: var(--ink); background: var(--bg); }
+canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+[hidden] { display: none !important; }
+
+#ui { position: fixed; inset: 0; box-sizing: border-box; padding: var(--s3); display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); pointer-events: none; }
+.chip { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.bar { width: min(240px, 60vw); height: var(--s2); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+.panel { pointer-events: auto; margin: auto; display: flex; flex-direction: column; align-items: center; gap: var(--s3); padding: var(--s4); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.panel h1 { margin: 0; font-size: var(--title); }
+
+button { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: var(--s2) var(--s4); font: inherit; font-weight: 600; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: var(--radius); cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+/* touch controls: only where there is no keyboard to rely on */
+.pad { display: none; align-self: stretch; justify-content: space-between; margin-top: auto; }
+.pad button { min-width: 72px; min-height: 64px; justify-content: center; pointer-events: auto; touch-action: none; user-select: none; }
+@media (pointer: coarse), (max-width: 500px) { .pad { display: flex; } .keys { display: none; } }
+
+/* icons in assets/ui/icons, tinted with the text colour */
+.icon { flex: none; width: 1.25em; height: 1.25em; background: currentColor; mask: var(--mask) center / contain no-repeat; }
+.icon-goal { --mask: url("../../assets/ui/icons/flag.svg"); }
+.icon-left { --mask: url("../../assets/ui/icons/arrow-left.svg"); }
+.icon-right { --mask: url("../../assets/ui/icons/arrow-right.svg"); }
+.icon-retry { --mask: url("../../assets/ui/icons/rotate-ccw.svg"); }

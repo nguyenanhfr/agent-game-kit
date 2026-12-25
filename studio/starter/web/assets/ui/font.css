@@ -1,0 +1,3 @@
+/* No font is bundled, so the theme uses the system font. To add one with a licence (for example Inter, SIL OFL):
+   @font-face { font-family: "UIFont"; src: url("fonts/Inter.ttf"); font-weight: 100 900; }
+   and keep its licence file beside it. */
